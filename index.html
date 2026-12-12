@@ -4,22 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sami Lamti</title>
-
+<link rel="canonical" href="https://samilamti.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sami Lamti">
+<meta property="og:title" content="Sami Lamti">
+<meta property="og:url" content="https://samilamti.com/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Sami Lamti" href="./feed.xml">
 <style>
-body{font:18px/1.6 Georgia,serif;max-width:40rem;margin:2rem auto;padding:0 1rem;color:#222}
-header a{color:inherit;text-decoration:none;font-weight:bold}
-code,pre{font-family:ui-monospace,Menlo,monospace}
-pre{background:#f4f4f4;padding:.8rem;overflow-x:auto;font-size:.9rem}
+:root{--bg:#FBF8F1;--surface:#FFFFFF;--text:#1F2421;--muted:#5A635D;--link:#2D6A4F;--link-hover:#1E4D38;
+--gold:#E3B23C;--gold-text:#7A5A10;--note:#F4EEDD;--tag-bg:#E6EFE9;--tag-text:#24553F;--rule:#E4DED0;
+--code-bg:#F3F1EA;--scroll-shadow:rgba(0,0,0,.16);
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--serif:Georgia,"Iowan Old Style","Times New Roman",serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#141816;--surface:#1A1F1C;--text:#E9E6DE;--muted:#A9B1AB;
+--link:#8CCBA8;--link-hover:#B5E0C7;--gold-text:#E3B23C;--note:#221F17;--tag-bg:#1E2B24;--tag-text:#A9D8BD;
+--rule:#2C332E;--code-bg:#1C211E;--scroll-shadow:rgba(255,255,255,.18)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1.125rem/1.65 var(--serif);-webkit-text-size-adjust:100%}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{color:var(--link-hover)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:3px}
+.wrap{max-width:38rem;margin:0 auto;padding:0 1.25rem}
+p,li,td,figcaption{overflow-wrap:anywhere}
+.band{height:4px;background:linear-gradient(90deg,var(--link) 0 50%,var(--gold) 50% 100%)}
+.site{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:var(--sans);padding-block:.5rem}
+.site .name{font-weight:700;font-size:1.05rem;color:var(--text);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.site nav a{font-size:.95rem;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 .4rem}
+.site nav a[aria-current]{color:var(--text);box-shadow:inset 0 -2px var(--gold)}
+.banner{font:.9rem var(--sans);background:var(--note);border-left:4px solid var(--gold);padding:.6rem 1rem}
+.intro{padding:2rem 0 1.5rem;display:grid;grid-template-columns:auto 1fr;gap:0 1rem;align-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--tag-bg);color:var(--tag-text);display:grid;place-items:center;font:700 1.1rem var(--sans);border:2px solid var(--gold)}
+.intro h1{font:700 clamp(2rem,7vw,2.75rem)/1.1 var(--serif);margin:0;letter-spacing:-.01em}
+.lede{grid-column:1/-1;font-size:1.15rem;margin:1rem 0 0}
+.pills{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.pills a{font:500 .95rem var(--sans);display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--rule);border-radius:999px;background:var(--surface);color:var(--text);text-decoration:none}
+.pills a.primary{background:var(--link);border-color:var(--link);color:#fff}
+@media (prefers-color-scheme:dark){.pills a.primary{color:#0E1A14}}
+.section-title{font:600 .85rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.5rem 0 .25rem}
+.posts{list-style:none;margin:0;padding:0}
+.posts li{border-top:1px solid var(--rule);padding:1rem 0 1.1rem}
+.meta{font:.85rem/1.4 var(--sans);color:var(--muted);margin:0 0 .3rem;display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center}
+.tag{font:600 .72rem/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;background:var(--note);color:var(--gold-text);padding:.3rem .5rem;border-radius:4px}
+.posts h3{font:700 1.3rem/1.25 var(--serif);margin:0}
+.posts h3 a{color:var(--text);text-decoration:none;display:block;padding:.45rem 0}
+.posts h3 a:hover{color:var(--link)}
+.summary{margin:.35rem 0 0;font-size:1rem;color:var(--muted)}
+.empty{color:var(--muted)}
+.page{padding-top:1.25rem}
+.back{font:.95rem var(--sans);display:inline-flex;align-items:center;min-height:44px;text-decoration:none;margin-top:.5rem}
+.post h1{font:700 clamp(1.9rem,6vw,2.6rem)/1.15 var(--serif);margin:.25rem 0 .5rem;letter-spacing:-.01em}
+.archive-note{font:.95rem/1.5 var(--sans);background:var(--note);border-left:4px solid var(--gold);padding:.75rem 1rem;margin:1.25rem 0 1.5rem;border-radius:0 6px 6px 0}
+.post h2{font:700 1.4rem/1.25 var(--serif);margin:2rem 0 .5rem}
+.post h3,.post h4,.post h5,.post h6{font:700 1.15rem/1.3 var(--serif);margin:1.5rem 0 .4rem}
+blockquote{margin:1.25rem 0;padding:0 0 0 1rem;border-left:3px solid var(--rule);color:var(--muted)}
+del{text-decoration-thickness:2px;color:var(--muted)}
 img{max-width:100%;height:auto}
-time{color:#666;font-size:.9rem}
-.banner{background:#fff3cd;border:1px solid #e0c36b;padding:.5rem .8rem;font:14px sans-serif}
+figure{margin:1.5rem 0}
+figcaption{font:.9rem/1.45 var(--sans);color:var(--muted);margin-top:.4rem}
+.table{overflow-x:auto;margin:1.25rem 0}
+table{border-collapse:collapse;font:.95rem/1.45 var(--sans)}
+th,td{border-bottom:1px solid var(--rule);padding:.4rem .75rem .4rem 0;text-align:left;vertical-align:top}
+pre{font:.85rem/1.55 var(--mono);tab-size:4;overflow-x:auto;padding:1rem 1.25rem;margin:1.25rem -1.25rem;border-block:1px solid var(--rule);
+background:linear-gradient(90deg,var(--code-bg) 30%,transparent) left/2.5rem 100% no-repeat local,
+linear-gradient(270deg,var(--code-bg) 30%,transparent) right/2.5rem 100% no-repeat local,
+radial-gradient(farthest-side at 0 50%,var(--scroll-shadow),transparent) left/.9rem 100% no-repeat scroll,
+radial-gradient(farthest-side at 100% 50%,var(--scroll-shadow),transparent) right/.9rem 100% no-repeat scroll,var(--code-bg)}
+@media (min-width:62rem){pre{margin-inline:-10rem;border:1px solid var(--rule);border-radius:8px}}
+code{font-family:var(--mono);font-size:.9em}
+p code,li code{background:var(--code-bg);padding:.05em .3em;border-radius:3px}
+.author{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;align-items:center;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1.25rem 0;margin:2.5rem 0 1rem;font:1rem/1.5 var(--sans)}
+.author p{margin:0}
+.author .avatar{width:52px;height:52px;font-size:.95rem;grid-row:span 2}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-family:var(--sans);margin:1rem 0 2rem}
+.pager a{display:block;text-decoration:none;padding:.6rem 0;min-height:44px}
+.pager span{display:block;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pager strong{font:700 1rem/1.3 var(--serif);color:var(--text)}
+.pager .older{text-align:right;grid-column:2}
+footer{font:.9rem var(--sans);color:var(--muted);border-top:1px solid var(--rule);padding:1.25rem 1.25rem 2.5rem;margin-top:2rem}
+footer a{color:var(--muted)}
 </style>
 </head>
 <body>
-<header><a href="./">Sami Lamti</a></header>
+<div class="band"></div>
+<header class="site wrap"><a class="name" href="./">Sami Lamti</a><nav aria-label="Main"><a href="./" aria-current="page">Writing</a></nav></header>
 
-<main>
-<p>No posts yet.</p>
-</main>
+<main class="wrap"><section class="intro"><div class="avatar" aria-hidden="true">SL</div><h1>Hi, I'm Sami.</h1><ul class="pills"><li><a href="https://www.linkedin.com/in/samilamti">LinkedIn</a></li></ul></section>
+<h2 class="section-title">Writing</h2>
+<ul class="posts"><li><p class="meta"><time datetime="2026-12-12">12 December 2026</time><span>1 min read</span></p><h3><a href="./posts/getting-my-old-blog-back/">Getting my old blog back</a></h3></li></ul></main>
+<footer class="wrap">Sami Lamti · <a href="https://www.linkedin.com/in/samilamti">LinkedIn</a> · <a href="./feed.xml">RSS</a></footer>
 </body>
 </html>
