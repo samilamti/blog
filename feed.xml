@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0"><channel><title>Sami Lamti</title><link>https://samilamti.com/</link><description>Writing by Sami Lamti</description><language>en</language>
 <item><title>Getting my old blog back</title><link>https://samilamti.com/posts/getting-my-old-blog-back/</link><guid>https://samilamti.com/posts/getting-my-old-blog-back/</guid><pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate><description>In a weak moment, I deleted my blog. Sixteen years of posts, gone.</description></item>
+<item><title>How an ADR saved the day!</title><link>https://samilamti.com/posts/2020-12-01-how-adr-saved-day/</link><guid>https://samilamti.com/posts/2020-12-01-how-adr-saved-day/</guid><pubDate>Tue, 01 Dec 2020 00:00:00 +0000</pubDate><description>One of the principles we adhere to at my current company, is to write down Architectural Decision Records whenever we make a &quot;larger decision&quot;. Recently,…</description></item>
 </channel></rss>
